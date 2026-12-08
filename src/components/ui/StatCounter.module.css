@@ -1,0 +1,92 @@
+.counter {
+  position: relative;
+  min-width: 0;
+}
+
+.second {
+  padding-left: clamp(1.5rem, 4vw, 3.6rem);
+  border-left: 1px solid rgba(255, 249, 240, 0.18);
+}
+
+.numberWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-height: clamp(4.3rem, 8vw, 7.4rem);
+}
+
+.number {
+  overflow: hidden;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8.5vw, 8.4rem);
+  font-variation-settings:
+    'SOFT' 30,
+    'WONK' 1;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.paw {
+  width: clamp(1rem, 2vw, 1.55rem);
+  margin-top: 0.4rem;
+  color: var(--orange);
+  opacity: 0.85;
+  transform: rotate(16deg);
+}
+
+.label {
+  max-width: 18ch;
+  margin-top: 0.7rem;
+  color: rgba(255, 249, 240, 0.88);
+  font-size: clamp(0.82rem, 1.2vw, 0.95rem);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  color: rgba(255, 249, 240, 0.75);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.ready .dot {
+  background: var(--green);
+}
+
+@media (max-width: 760px) {
+  .second {
+    padding-left: 1.25rem;
+  }
+
+  .numberWrap {
+    min-height: 3.7rem;
+  }
+
+  .label {
+    max-width: 12ch;
+    font-size: 0.78rem;
+  }
+
+  .status {
+    font-size: 0.57rem;
+    letter-spacing: 0.1em;
+  }
+}

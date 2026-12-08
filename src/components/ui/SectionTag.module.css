@@ -1,0 +1,40 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.index {
+  color: var(--orange-deep);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.line {
+  width: 28px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.light {
+  color: rgba(255, 249, 240, 0.84);
+}
+
+.light .index {
+  color: var(--orange-bright);
+}
+
+.light .line {
+  background: var(--line-light);
+}

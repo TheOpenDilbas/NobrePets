@@ -1,0 +1,237 @@
+.philosophy {
+  position: relative;
+  display: flex;
+  min-height: clamp(680px, 88vh, 900px);
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--ink-deep);
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: -5% 0;
+  z-index: -2;
+  height: 110%;
+  will-change: transform;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(16, 31, 40, 0.88) 0%, rgba(19, 39, 50, 0.6) 43%, rgba(19, 39, 50, 0.19) 78%),
+    linear-gradient(to top, rgba(16, 31, 40, 0.66) 0%, transparent 42%),
+    linear-gradient(to bottom, rgba(16, 31, 40, 0.4), transparent 22%);
+}
+
+.bigQuote {
+  position: absolute;
+  top: -2.2rem;
+  left: clamp(1.5rem, 8vw, 10rem);
+  color: rgba(255, 249, 240, 0.09);
+  font-family: var(--font-display);
+  font-size: clamp(15rem, 34vw, 35rem);
+  font-style: italic;
+  font-weight: 450;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.topNote {
+  color: rgba(255, 249, 240, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.quoteWrap {
+  max-width: 880px;
+  margin-block: auto;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.eyebrowMark {
+  display: inline-flex;
+  margin-bottom: 1.4rem;
+  color: var(--orange);
+  transform: rotate(15deg);
+}
+
+.quote {
+  color: var(--cream);
+  font-size: clamp(2.65rem, 5.5vw, 5.15rem);
+  font-variation-settings:
+    'SOFT' 30,
+    'WONK' 1;
+  font-weight: 430;
+  line-height: 1.01;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.quoteSecond {
+  display: block;
+  margin-top: 0.08em;
+  color: var(--sky);
+}
+
+.quoteSecond em {
+  color: var(--cream);
+  font-style: italic;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  color: rgba(255, 249, 240, 0.5);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.signatureLine {
+  width: 36px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 249, 240, 0.2);
+}
+
+.bottomNote {
+  color: rgba(255, 249, 240, 0.56);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.65;
+}
+
+.philosophyLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  transition: color 220ms var(--ease-out);
+}
+
+.philosophyLink:hover {
+  color: var(--sky);
+}
+
+.linkIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 249, 240, 0.3);
+  border-radius: 50%;
+  transition:
+    transform 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    background-color 300ms var(--ease-out);
+}
+
+.philosophyLink:hover .linkIcon {
+  border-color: var(--orange);
+  background: rgba(233, 155, 94, 0.12);
+  transform: rotate(8deg);
+}
+
+@media (max-width: 900px) {
+  .philosophy {
+    min-height: 720px;
+  }
+
+  .overlay {
+    background:
+      linear-gradient(100deg, rgba(16, 31, 40, 0.9), rgba(19, 39, 50, 0.55)),
+      linear-gradient(to top, rgba(16, 31, 40, 0.7), transparent 48%);
+  }
+
+  .quote {
+    font-size: clamp(2.5rem, 7.2vw, 4.2rem);
+  }
+
+  .media img {
+    object-position: 48% center;
+  }
+}
+
+@media (max-width: 600px) {
+  .philosophy {
+    min-height: 660px;
+  }
+
+  .topNote {
+    display: none;
+  }
+
+  .quoteWrap {
+    padding-block: 2.5rem;
+  }
+
+  .quote {
+    font-size: clamp(2.25rem, 10.4vw, 3.1rem);
+    line-height: 1.04;
+  }
+
+  .bottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .bottomNote {
+    font-size: 0.62rem;
+  }
+
+  .media img {
+    object-position: 57% center;
+  }
+
+  .bigQuote {
+    top: 1rem;
+    left: 1rem;
+    font-size: 14rem;
+  }
+}

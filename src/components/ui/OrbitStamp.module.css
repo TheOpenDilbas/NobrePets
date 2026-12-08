@@ -1,0 +1,61 @@
+.stamp {
+  position: relative;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 12px 40px -26px rgba(23, 57, 75, 0.5);
+}
+
+.ring {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  animation: spin 34s linear infinite;
+}
+
+.text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 8.1px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.core {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--ink-deep);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .stamp {
+    width: 88px;
+    height: 88px;
+  }
+
+  .core {
+    width: 36px;
+    height: 36px;
+  }
+}
